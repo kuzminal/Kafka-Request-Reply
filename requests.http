@@ -1,0 +1,9 @@
+POST http://localhost:8080/api/kafka/send-and-receive
+Content-Type: application/json
+
+{
+  "emailId": "user@email.com",
+  "content": "Notificate user about changes"
+}
+
+###

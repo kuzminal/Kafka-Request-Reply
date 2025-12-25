@@ -1,0 +1,25 @@
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: synchronous-kafka-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring:
+          json:
+            trusted:
+              packages: ru.kuzmin.kafkarequestreply.*
+    properties:
+      allow:
+        auto:
+          create:
+            topics: true
+kafka:
+  sync:
+    request-topic: notification-dispatch-request
+    reply-topic: notification-dispatch-response
+    reply-timeout: 30s
